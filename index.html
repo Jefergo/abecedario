@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abecedario y Números</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #000000;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 35px;
+  color: #FF00B2;
+  margin-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 5px;
+  justify-content: center;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 500px;
+}
+
+button {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  font-size: 80px;
+  font-weight: bold;
+  color: white;
+  background: #6400FF;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  background: #ff4040;
+  transform: scale(1.10);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.clicked {
+  background: #F90EFF !important;
+  color: #333 !important;
+}
+
+.pulse {
+  animation: pulseEffect 0.9s ease-out;
+}
+
+@keyframes pulseEffect {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 247, 0.87); }
+  70% { box-shadow: 0 0 0 20px rgba(0, 255, 150, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 150, 0); }
+}
+
+.emoji {
+  font-size: 88px;
+  position: fixed;
+  animation: popUp 10s ease-out forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes popUp {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(2) translateY(-100px); }
+}
+
+.letter-display {
+  font-size: 68px;
+  font-weight: bold;
+  color: #FFFFFF;
+  margin-top: 10px;
+  height: 60px;
+  transition: opacity 0.9s ease;
+}
+  </style>
+</head>
+<body>
+  <h1>Aprende ABECEDARIO</h1>
+  <div class="letter-display" id="letterDisplay"></div>
+
+  <div class="grid">
+    <!-- Letras -->
+    <button onclick="playSound(event, 'a')">A</button>
+    <button onclick="playSound(event, 'b')">B</button>
+    <button onclick="playSound(event, 'c')">C</button>
+    <button onclick="playSound(event, 'd')">D</button>
+    <button onclick="playSound(event, 'e')">E</button>
+    <button onclick="playSound(event, 'f')">F</button>
+    <button onclick="playSound(event, 'g')">G</button>
+    <button onclick="playSound(event, 'h')">H</button>
+    <button onclick="playSound(event, 'i')">I</button>
+    <button onclick="playSound(event, 'j')">J</button>
+    <button onclick="playSound(event, 'k')">K</button>
+    <button onclick="playSound(event, 'l')">L</button>
+    <button onclick="playSound(event, 'm')">M</button>
+    <button onclick="playSound(event, 'n')">N</button>
+    <button onclick="playSound(event, 'o')">O</button>
+    <button onclick="playSound(event, 'p')">P</button>
+    <button onclick="playSound(event, 'q')">Q</button>
+    <button onclick="playSound(event, 'r')">R</button>
+    <button onclick="playSound(event, 's')">S</button>
+    <button onclick="playSound(event, 't')">T</button>
+    <button onclick="playSound(event, 'u')">U</button>
+    <button onclick="playSound(event, 'v')">V</button>
+    <button onclick="playSound(event, 'w')">W</button>
+    <button onclick="playSound(event, 'x')">X</button>
+    <button onclick="playSound(event, 'y')">Y</button>
+    <button onclick="playSound(event, 'z')">Z</button>
+  </div>
+
+  <!-- Audios -->
+  <audio id="a" src="https://storage.googleapis.com/store-screenapp-production/vid/68b91d2a5711dc95d78e94df/23c01887-3daf-436d-b61a-3800df6ee4cf.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=GOOG1EINEQV5X2QGY62PSZMBMUR7IGGVLKNDB6ABP5GL6O6FKO76DWA2IE3SB%2F20250904%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20250904T050136Z&X-Amz-Expires=604800&X-Amz-Signature=9b39386d99bf73b317f67ca52106a00d6d55336f27742b1701d33c9c44a12881&X-Amz-SignedHeaders=host&response-content-type=attachment%3B%20filename%3D%2223c01887-3daf-436d-b61a-3800df6ee4cf.mp3%22%3B%20filename%2A%3D%20UTF-8%27%27A-bocal.mp3%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject#t=0"></audio>
+  <audio id="b" src="/audios/B.mp3"></audio>
+  <audio id="c" src="/audios/C.mp3"></audio>
+  <audio id="d" src="/audios/D.mp3"></audio>
+  <audio id="e" src="/audios/E.mp3"></audio>
+  <audio id="f" src="/audios/F.mp3"></audio>
+  <audio id="g" src="/audios/G.mp3"></audio>
+  <audio id="h" src="/audios/H.mp3"></audio>
+  <audio id="i" src="/audios/I.mp3"></audio>
+  <audio id="j" src="/audios/J.mp3"></audio>
+  <audio id="k" src="/audios/K.mp3"></audio>
+  <audio id="l" src="/audios/L.mp3"></audio>
+  <audio id="m" src="/audios/M.mp3"></audio>
+  <audio id="n" src="/audios/N.mp3"></audio>
+  <audio id="o" src="/audios/O.mp3"></audio>
+  <audio id="p" src="/audios/P.mp3"></audio>
+  <audio id="q" src="/audios/Q.mp3"></audio>
+  <audio id="r" src="/audios/R.mp3"></audio>
+  <audio id="s" src="/audios/S.mp3"></audio>
+  <audio id="t" src="/audios/T.mp3"></audio>
+  <audio id="u" src="/audios/U.mp3"></audio>
+  <audio id="v" src="/audios/V.mp3"></audio>
+  <audio id="w" src="/audios/W.mp3"></audio>
+  <audio id="x" src="/audios/X.mp3"></audio>
+  <audio id="y" src="/audios/Y.mp3"></audio>
+  <audio id="z" src="/audios/Z.mp3"></audio>
+
+  <script>
+    const emojis = ["🎉", "✨", "🎈", "🌟", "💥", "😄", "👍", "🚀", "🎶", "🧠"];
+
+    function playSound(event, id) {
+      const audio = document.getElementById(id);
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play();
+      }
+
+      const buttons = document.querySelectorAll("button");
+      buttons.forEach(btn => {
+        btn.classList.remove("clicked");
+        btn.classList.remove("pulse");
+      });
+
+      const clickedButton = event.target;
+      clickedButton.classList.add("clicked");
+      clickedButton.classList.add("pulse");
+
+      // Mostrar emoji
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      document.body.appendChild(emoji);
+
+      const rect = clickedButton.getBoundingClientRect();
+      emoji.style.left = rect.left + rect.width / 2 + "px";
+      emoji.style.top = rect.top + "px";
+
+      // Mostrar letra en texto grande
+      const letterDisplay = document.getElementById("letterDisplay");
+      letterDisplay.textContent = clickedButton.textContent;
+
+      setTimeout(() => {
+        clickedButton.classList.remove("clicked");
+        clickedButton.classList.remove("pulse");
+        emoji.remove();
+        letterDisplay.textContent = "";
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
